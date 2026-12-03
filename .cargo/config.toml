@@ -1,0 +1,14 @@
+# Windows 7 targets: tier 3 in Rust, so std is built along with the app (nightly).
+[unstable]
+build-std = ["std", "panic_abort"]
+
+# Static CRT: the .exe runs without installing the Visual C++ Redistributable.
+[target.i686-win7-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
+
+[target.x86_64-win7-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
+
+# Development build on the current machine.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
